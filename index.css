@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #00D1FF30; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #00D1FF80; }
+
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  background: #050505;
+  color: #E0E0E0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ───────────────────────────────────────────── */
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+/* ── Cyber Gradient Text ──────────────────────────────────── */
+.cyber-text-gradient {
+  background: linear-gradient(135deg, #00D1FF 0%, #a855f7 50%, #00D1FF 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 4s linear infinite;
+}
+
+/* ── Text stroke outline effect ───────────────────────────── */
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.12);
+  color: transparent !important;
+}
+
+/* ── Glassmorphism Card ────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(0, 209, 255, 0.2);
+  box-shadow: 0 0 40px rgba(0, 209, 255, 0.06);
+}
+
+/* ── Spotlight Card ────────────────────────────────────────── */
+.spotlight-card {
+  --mx: 50%;
+  --my: 50%;
+  --gc: rgba(0, 209, 255, 0.15);
+  position: relative;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--mx) var(--my), var(--gc), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+.spotlight-card > * { position: relative; z-index: 1; }
+
+/* ── Cyber Grid Background ─────────────────────────────────── */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 209, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 209, 255, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Shiny Text ────────────────────────────────────────────── */
+/* PLACEHOLDER: Replace with ReactBits ShinyText component */
+.shiny-text {
+  background: linear-gradient(
+    90deg,
+    #00D1FF 0%,
+    #00D1FF 35%,
+    #ffffff 50%,
+    #00D1FF 65%,
+    #00D1FF 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine-sweep 3s linear infinite;
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes shine-sweep {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 209, 255, 0.3), 0 0 20px rgba(0, 209, 255, 0.1); }
+  50%       { box-shadow: 0 0 20px rgba(0, 209, 255, 0.6), 0 0 40px rgba(0, 209, 255, 0.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.05; }
+  90%  { opacity: 0.05; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* ── Utility Classes ───────────────────────────────────────── */
+.animate-float         { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 8s ease-in-out infinite 2s; }
+.animate-glow          { animation: glow-pulse 2s ease-in-out infinite; }
+
+/* ── Responsive Typography ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .font-display { letter-spacing: -0.02em; }
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(0, 209, 255, 0.3);
+  color: white;
+}
